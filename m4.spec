@@ -48,30 +48,6 @@ Używany jest do tworzenia plików tekstowych, które mogą być logicznie
 parsowane. Wiele programów korzysta z m4 podczas procesu kompilacji
 kodu źródłowego.
 
-%package devel
-Summary:	Files to develop application with embedded m4 interpreter
-Summary(pl.UTF-8):	Pliki do tworzenia aplikacji z wbudowanym interpreterem m4
-Group:		Development/Libraries
-Requires:	%{name} = %{epoch}:%{version}-%{release}
-
-%description devel
-Files to develop application with embedded m4 interpreter.
-
-%description devel -l pl.UTF-8
-Pliki do tworzenia aplikacji z wbudowanym interpreterem m4.
-
-%package static
-Summary:	Static m4 library
-Summary(pl.UTF-8):	Statyczna biblioteka m4
-Group:		Development/Libraries
-Requires:	%{name}-devel = %{epoch}:%{version}-%{release}
-
-%description static
-Static m4 library.
-
-%description static -l pl.UTF-8
-Statyczna biblioteka m4.
-
 %prep
 %setup -q
 %patch -P0 -p1
