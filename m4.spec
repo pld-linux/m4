@@ -8,13 +8,13 @@ Summary(fr.UTF-8):	Processeur de macros de GNU
 Summary(pl.UTF-8):	GNU procesor języka makrodefinicji
 Summary(tr.UTF-8):	GNU Makroİşlemcisi
 Name:		m4
-Version:	1.4.20
+Version:	1.4.21
 Release:	1
 Epoch:		3
 License:	GPL v3+
 Group:		Applications/Text
 Source0:	https://ftp.gnu.org/gnu/m4/%{name}-%{version}.tar.xz
-# Source0-md5:	6eb2ebed5b24e74b6e890919331d2132
+# Source0-md5:	8051eef7239b2f187791f2ab0034d6b7
 Patch0:		%{name}-info.patch
 URL:		http://www.gnu.org/software/m4/
 BuildRequires:	gettext-tools >= 0.19.2
