@@ -1,0 +1,30 @@
+$4294967295 in a macro body wraps to a negative argument index and crashes.
+https://cgit.git.savannah.gnu.org/cgit/m4.git/commit/?id=4b9670bf859de8c5df2ea2849808c6f175228dc5
+
+--- a/src/builtin.c
++++ b/src/builtin.c
+@@ -24,6 +24,8 @@
+ 
+ #include "m4.h"
+ 
++#include <stdckdint.h>
++
+ #include "execute.h"
+ #include "memchr2.h"
+ #include "progname.h"
+@@ -2304,8 +2306,14 @@ expand_user_macro (struct obstack *obs,
+             }
+           else
+             {
++              bool v = false;
+               for (i = 0; c_isdigit (*text); text++)
+-                i = i * 10 + (*text - '0');
++                {
++                  v |= ckd_mul (&i, i, 10);
++                  v |= ckd_add (&i, i, *text - '0');
++                }
++              if (v)
++                break;
+             }
+           obstack_grow (obs, ARG (i), ARGLEN (i));
+           break;

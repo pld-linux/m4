@@ -9,19 +9,22 @@ Summary(pl.UTF-8):	GNU procesor języka makrodefinicji
 Summary(tr.UTF-8):	GNU Makroİşlemcisi
 Name:		m4
 Version:	1.4.21
-Release:	1
+Release:	2
 Epoch:		3
 License:	GPL v3+
 Group:		Applications/Text
 Source0:	https://ftp.gnu.org/gnu/m4/%{name}-%{version}.tar.xz
 # Source0-md5:	8051eef7239b2f187791f2ab0034d6b7
 Patch0:		%{name}-info.patch
+Patch1:		%{name}-CVE-2026-107189.patch
+Patch2:		%{name}-mkstemp-underrun.patch
+Patch3:		%{name}-substr-overflow.patch
+Patch4:		%{name}-arg-overflow.patch
 URL:		http://www.gnu.org/software/m4/
 BuildRequires:	gettext-tools >= 0.19.2
 BuildRequires:	tar >= 1:1.22
 BuildRequires:	texinfo
 BuildRequires:	xz
-Requires(post,postun):	/sbin/ldconfig
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -51,6 +54,10 @@ kodu źródłowego.
 %prep
 %setup -q
 %patch -P0 -p1
+%patch -P1 -p1
+%patch -P2 -p1
+%patch -P3 -p1
+%patch -P4 -p1
 
 # PLD builders stub resolv.conf file, use another one for tests
 %{__sed} -i -e 's,/etc/resolv\.conf,/etc/nsswitch.conf,' tests/test-read-file.c

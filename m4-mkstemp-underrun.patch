@@ -1,0 +1,15 @@
+mkstemp(`XXXXX') reads before the start of its argument.
+The mkstemp_helper part of
+https://cgit.git.savannah.gnu.org/cgit/m4.git/commit/?id=8998f14d14ed5fe0105c1f52f36dc053bf219f66
+
+--- a/src/builtin.c
++++ b/src/builtin.c
+@@ -1458,7 +1458,7 @@ mkstemp_helper (struct obstack *obs, con
+      successful.  */
+   obstack_grow (obs, lquote.string, lquote.length);
+   obstack_grow (obs, pattern, len);
+-  for (i = 0; len > 0 && i < 6; i++)
++  for (i = 0; i < 6 && i < len; i++)
+     if (pattern[len - i - 1] != 'X')
+       break;
+   obstack_grow0 (obs, "XXXXXX", 6 - i);

@@ -1,0 +1,14 @@
+substr(`abc', 1, 2147483647) overflows start + length and crashes.
+https://cgit.git.savannah.gnu.org/cgit/m4.git/commit/?id=5a0a4311ad1db2bb0bfec3160e79bf761a28cdc2
+
+--- a/src/builtin.c
++++ b/src/builtin.c
+@@ -1842,7 +1842,7 @@ m4_substr (struct obstack *obs, int argc
+   if (start < 0 || length <= 0 || start >= avail)
+     return;
+ 
+-  if (start + length > avail)
++  if (length > avail - start)
+     length = avail - start;
+   obstack_grow (obs, ARG (1) + start, length);
+ }
